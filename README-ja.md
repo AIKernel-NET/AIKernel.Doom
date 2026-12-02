@@ -1,5 +1,7 @@
 # AIKernel.Doom
 
+[AIKernel Doomブラウザーデモ](https://aikernel.net/demo/doom/) のソースです。このソースからのビルドは `0.1.3` 系の依存に固定しています。
+
 [English README](README.md)
 
 AIKernel.Doom は、AIKernel Semantic OS 向けの .NET 10 WASM デモです。AIKernel 風のブートプロンプトを表示し、明示的な承認があるまで停止し、Bonsai-1.7B supervisor を準備したうえで、DOOM を `doom.start`、`doom.stop`、`doom.status` から操作できる WASM プロセスとして公開します。

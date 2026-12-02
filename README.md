@@ -1,5 +1,7 @@
 # AIKernel.Doom
 
+This repository is the source for the [AIKernel Doom browser demo](https://aikernel.net/demo/doom/). Its source builds pin the `0.1.3` package series.
+
 [日本語 README](README-ja.md)
 
 AIKernel.Doom is a .NET 10 WASM demo for AIKernel Semantic OS. It displays an AIKernel-style boot prompt, suspends on explicit consent, prepares a Bonsai-1.7B supervisor, and exposes DOOM as a WASM process through `doom.start`, `doom.stop`, and `doom.status`.

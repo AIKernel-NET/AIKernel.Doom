@@ -142,11 +142,11 @@ https://doomwiki.org/wiki/DOOM1.WAD
 
 The Bonsai-1.7B integration is isolated to an internal supervisor interface. The supervisor prepares a Bonsai execution surface through `WebGpuComputeProvider` and records its state vector through that compute provider. If a browser/native WebGPU backend is unavailable, `WebGpuComputeProvider` uses its deterministic CPU fallback and reports that in status output.
 
-Because `ref/env.txt` does not define a Bonsai transformer inference API, tokenizer runtime, or sampling contract, this repository does not fake full Bonsai text inference. The current policy remains deterministic and reads only DOOM game state before issuing game-internal cheat commands such as health or ammo recovery. It never executes OS commands or touches user data.
+The supervisor uses a deterministic policy based on DOOM game state. It can issue game commands such as health or ammo recovery.
 
 ## Environment
 
-`ref/env.txt` was used as the canonical environment reference. It provides local model/tool paths, but no TargetFramework, SDK pin, package feed, download URL, checksum, or DOOM asset path. TargetFramework is therefore `net10.0`, following the user correction and existing AIKernel workspace settings.
+The demo targets `net10.0`. See the version and dependency settings in [Directory.Build.props](Directory.Build.props).
 
 NuGet references use exact ranges:
 
@@ -155,11 +155,11 @@ NuGet references use exact ranges:
 - `AIKernel.Wasm.Runtime` `[0.1.3]`
 - `AIKernel.Wasm.WebGpuComputeProvider` `[0.1.3]`
 
-The prompt named `AIKernel.Providers` and `AIKernel.Tools` as package IDs, but those meta package IDs are not published on nuget.org. `AIKernel.Tools` is therefore not referenced; the CLI surface is implemented locally against the public capability contracts.
+The demo implements its CLI locally against the public capability contracts.
 
 ## Known Constraints
 
 - The CLI uses a simulated WASM module unless a real `doom.wasm` is configured.
 - Runtime download is represented as an adapter boundary; no build-time download occurs.
 - WebGPU reports CPU fallback unless a concrete WebGPU backend is registered.
-- The Bonsai-1.7B supervisor uses `WebGpuComputeProvider` for its execution surface, but full transformer inference is intentionally deferred until a real Bonsai runtime API is defined in `ref/env.txt`.
+- The Bonsai supervisor uses `WebGpuComputeProvider` for computation. This version does not perform full transformer inference.
